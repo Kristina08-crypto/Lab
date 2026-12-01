@@ -12,7 +12,7 @@ int main() {
     double array[N];
     int size;
     printf("Введите размер массива: ");
-    scanf("%d", &size);
+    scanf_s("%d", &size);
     full_elements(array, size);
     printf("\nИсходный массив\n");
     put_elements(array, size);
@@ -21,11 +21,11 @@ int main() {
     put_elements(array, size);
     int begin, end;
     printf("\nВведите begin и end: ");
-    scanf("%d %d", &begin, &end);
+    scanf_s("%d %d", &begin, &end);
     printf("Сумма элементов: %.2lf\n", sum_elements(array, begin, end));
     double element;
     printf("\nВведите искомый элемент: ");
-    scanf("%lf", &element);
+    scanf_s("%lf", &element);
     printf("Индекс элемента: %d\n", find_element(array, size, element));
     return 0;
 }
