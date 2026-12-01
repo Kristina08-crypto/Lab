@@ -10,7 +10,7 @@ int main() {
     double array[N];
     int size;
     printf("Введите размер массива");
-    scanf("%d", &size);
+    scanf_s("%d", &size);
     full_elements(array, size);
     printf("\nИсходный массив\n");
     put_elements(array, size);
