@@ -1,39 +1,7 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <locale.h>
 #include <math.h>
 #define N 1000
-double* full_elements(double* ptr_array, int n);
-int put_elements(double* ptr_array, int n);
-double* calc_elements(double* ptr_array, int n);
-double sum_elements(double* ptr_array, int begin, int end);
-int find_element(double* ptr_array, int n, double element);
-int min_pos_above_A(double* ptr_array, int n, double A);
-int main() {
-    setlocale(LC_ALL, "Russian");
-    double array[N];
-    int size;
-    printf("Введите размер массива: ");
-    scanf_s("%d", &size);
-    full_elements(array, size);
-    printf("\nИсходный массив\n");
-    put_elements(array, size);
-    calc_elements(array, size);
-    printf("\nМассив после обработки\n");
-    put_elements(array, size);
-    int begin, end;
-    printf("\nВведите begin и end: ");
-    scanf_s("%d %d", &begin, &end);
-    printf("Сумма элементов: %.2lf\n", sum_elements(array, begin, end));
-    double element;
-    printf("\nВведите искомый элемент: ");
-    scanf_s("%lf", &element);
-    printf("Индекс элемента: %d\n", find_element(array, size, element));
-    double A;
-    printf("\nВведите значение A: ");
-    scanf_s("%lf", &A);
-    printf("Индекс минимального положительного элемента > A: %d\n", min_pos_above_A(array, size, A));
-    return 0;
-}
 double* full_elements(double* ptr_array, int n) {
     double a = 1.3, b = 3.4;
     double step = (b - a) / (n - 1);
@@ -82,4 +50,30 @@ int min_pos_above_A(double* ptr_array, int n, double A) {
         }
     }
     return min_idx;
+}
+int main() {
+    setlocale(LC_ALL, "Russian");
+    double array[N];
+    int size;
+    printf("Введите размер массива: ");
+    scanf_s("%d", &size);
+    full_elements(array, size);
+    printf("\nИсходный массив\n");
+    put_elements(array, size);
+    calc_elements(array, size);
+    printf("\nМассив после обработки\n");
+    put_elements(array, size);
+    int begin, end;
+    printf("\nВведите begin и end: ");
+    scanf_s("%d %d", &begin, &end);
+    printf("Сумма элементов: %.2lf\n", sum_elements(array, begin, end));
+    double element;
+    printf("\nВведите искомый элемент: ");
+    scanf_s("%lf", &element);
+    printf("Индекс элемента: %d\n", find_element(array, size, element));
+    double A;
+    printf("\nВведите значение A: ");
+    scanf_s("%lf", &A);
+    printf("Индекс минимального положительного элемента > A: %d\n", min_pos_above_A(array, size, A));
+    return 0;
 }
