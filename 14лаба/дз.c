@@ -15,7 +15,7 @@ int main() {
     setlocale(LC_ALL, "Russian");
     int arr[] = { -4, 2, 10, 5, 8, -1 };
     int A = 3;
-    int result = find_index(arr, 6, A);
-    printf("Индекс элемента: %d\n", result);
+    int res = find_index(arr, 6, A);
+    printf("Индекс элемента: %d\n", res);
     return 0;
 }
