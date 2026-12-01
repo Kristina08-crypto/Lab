@@ -4,7 +4,7 @@
 double* full_elements(double* ptr_array, int size) {
     for (int i = 0; i < size; i++) {
         printf("array[%d] = ", i);
-        scanf("%lf", &ptr_array[i]);
+        scanf_s("%lf", &ptr_array[i]);
     }
     return ptr_array;
 }
@@ -28,7 +28,7 @@ int main() {
     double* ptr_array, * new_array;
     int size;
     printf("Введите размер массива: ");
-    scanf("%d", &size);
+    scanf_s("%d", &size);
     ptr_array = (double*)malloc(size * sizeof(double));
     if (ptr_array == NULL) {
         puts("error");
