@@ -13,9 +13,17 @@ int find_index(int* arr, int n, int A) {
 }
 int main() {
     setlocale(LC_ALL, "Russian");
-    int arr[] = { -4, 2, 10, 5, 8, -1 };
-    int A = 3;
-    int res = find_index(arr, 6, A);
+    int arr[100];
+    int n, A;
+    printf("Введите количество элементов: ");
+    scanf_s("%d", &n);
+    printf("Введите элементы массива: ");
+    for (int i = 0; i < n; i++) {
+        scanf_s("%d", &arr[i]);
+    }
+    printf("Введите число A: ");
+    scanf_s("%d", &A);
+    int res = find_index(arr, n, A);
     printf("Индекс элемента: %d\n", res);
     return 0;
 }
