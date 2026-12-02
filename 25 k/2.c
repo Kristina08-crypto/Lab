@@ -1,50 +1,38 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <locale.h>
 #include <stdlib.h>
 #include <time.h>
-#define N 10
-#define MMAX 25
-#define DM 10.0
 int rand10(int mmax) {
-    return 1 + rand() % (mmax - 1);
+    return 1 + rand() % mmax;
 }
 double rand_double(double dmin, double dmax) {
-    return dmin + 1.f * (dmax - dmin) * rand() / RAND_MAX;
+    return dmin + (dmax - dmin) * rand() / RAND_MAX;
 }
-int* rand10_2(int* arr, int n, int mmax) {
-    for (int i = 0; i < n; i++) {
+void rand10_2(int* arr, int n, int mmax) {
+    for (int i = 0; i < n; i++)
         arr[i] = rand10(mmax);
-    }
-    return arr;
 }
-double* rand_double_2(double* arr, int n, double dm) {
-    for (int i = 0; i < n; i++) {
+void rand_double_2(double* arr, int n, double dm) {
+    for (int i = 0; i < n; i++)
         arr[i] = rand_double(-dm, dm);
-    }
-    return arr;
 }
 int main() {
     setlocale(LC_ALL, "Russian");
     srand(time(NULL));
-
-    int a[N];
-    double b[N];
-
-    printf("Целое: %d\n", rand10(MMAX));
-    printf("Вещественное: %.2f\n", rand_double(-DM, DM));
-
-    rand10_2(a, N, MMAX);
+    int n = 10;            
+    int mmax = 25;       
+    double dm = 10.0;      
+    int a[10];
+    double b[10];
+    printf("Целое: %d\n", rand10(mmax));
+    printf("Вещественное: %.2f\n", rand_double(-dm, dm));
+    rand10_2(a, n, mmax);
     printf("Массив целых: ");
-    for (int i = 0; i < N; i++) {
-        printf("%d ", a[i]);
-    }
+    for (int i = 0; i < n; i++) printf("%d ", a[i]);
     printf("\n");
-
-    rand_double_2(b, N, DM);
+    rand_double_2(b, n, dm);
     printf("Массив вещественных: ");
-    for (int i = 0; i < N; i++) {
-        printf("%.2f ", b[i]);
-    }
+    for (int i = 0; i < n; i++) printf("%.2f ", b[i]);
     printf("\n");
     return 0;
 }
