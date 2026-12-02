@@ -21,11 +21,11 @@ int delete_k(double* ptr_arr, int size) {
     for (int i = 0; i < size; i++) {
         sum += ptr_arr[i];
     }
-    double avg = sum / size;
+    double sred= sum / size;
 
     int n = size;
     for (int i = 0; i < n; i++) {
-        if (ptr_arr[i] < avg) {
+        if (ptr_arr[i] < sred) {
             for (int j = i; j < n - 1; j++) {
                 ptr_arr[j] = ptr_arr[j + 1];
             }
