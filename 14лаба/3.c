@@ -34,7 +34,7 @@ double sum_elements(double* ptr_array, int begin, int end) {
 }
 int find_element(double* ptr_array, int n, double element) {
     for (int i = 0; i < n; i++) {
-        if (fabs(ptr_array[i] - element) < 1e-2) {
+        if (ptr_array[i] == element) {
             return i;
         }
     }
