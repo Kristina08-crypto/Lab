@@ -83,7 +83,7 @@ int main(void) {
 	int n;
 	int i;
 	int choice;
-	srand((unsigned int)time(NULL));
+	srand(time(NULL));
 	printf("Введите размер квадратной матрицы: ");
 	scanf_s("%d", &n);
 	int** a = (int**)malloc(n * sizeof(int*));
